@@ -1,0 +1,41 @@
+{
+  "name": "hmis-playwright-typescript-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scalable HMIS Playwright TypeScript automation framework using Page Object Model",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:registration": "playwright test tests/registration",
+    "test:emr": "playwright test tests/emr/emr.spec.ts",
+    "test:lab": "playwright test tests/emr/lab-orders.spec.ts",
+    "test:radiology": "playwright test tests/emr/radiology-orders.spec.ts",
+    "test:billing": "playwright test tests/billing/op-billing.spec.ts",
+    "test:pharmacy": "playwright test tests/pharmacy/pharmacy-billing.spec.ts",
+    "test:lab-processing": "playwright test tests/lab/lab-processing.spec.ts",
+    "test:radiology-processing": "playwright test tests/radiology/radiology-processing.spec.ts",
+    "test:workflow": "playwright test --config=playwright.workflow.config.ts",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "report": "playwright show-report",
+    "report:allure": "allure generate allure-results --clean -o reports/allure && node scripts/generate-allure-overview.cjs",
+    "report:allure:overview": "node scripts/generate-allure-overview.cjs",
+    "open:allure": "allure open reports/allure",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.10.0",
+    "allure-commandline": "^2.46.2",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  }
+}
